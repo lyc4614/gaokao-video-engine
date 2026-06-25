@@ -154,15 +154,31 @@ export const getActiveTimelineState = (
   timeline: ComputedTimeline,
   frame: number
 ): ActiveTimelineState => {
-  const sectionIndex = timeline.sections.findIndex(
+  const containingSectionIndex = timeline.sections.findIndex(
     (section) => frame >= section.startFrame && frame < section.endFrame
   );
-  const activeSectionIndex = Math.max(0, sectionIndex);
+
+  const upcomingSectionIndex = timeline.sections.findIndex((section) => frame < section.startFrame);
+  const activeSectionIndex =
+    containingSectionIndex >= 0
+      ? containingSectionIndex
+      : upcomingSectionIndex >= 0
+        ? upcomingSectionIndex
+        : Math.max(0, timeline.sections.length - 1);
+
   const section = timeline.sections[activeSectionIndex];
-  const itemIndex = section.items.findIndex(
+  const containingItemIndex = section.items.findIndex(
     (item) => frame >= item.startFrame && frame < item.endFrame
   );
-  const activeItemIndex = Math.max(0, itemIndex);
+
+  const upcomingItemIndex = section.items.findIndex((item) => frame < item.startFrame);
+  const activeItemIndex =
+    containingItemIndex >= 0
+      ? containingItemIndex
+      : upcomingItemIndex >= 0
+        ? upcomingItemIndex
+        : Math.max(0, section.items.length - 1);
+
   const item = section.items[activeItemIndex];
   const itemProgress =
     item.endFrame === item.startFrame

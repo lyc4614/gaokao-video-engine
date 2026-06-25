@@ -34,6 +34,19 @@ describe("text utilities", () => {
     expect(lines.join("").length).toBeGreaterThan(8);
   });
 
+  test("balances two-line Chinese key points to avoid orphan words", () => {
+    const lines = autoLineBreak("城市不是越大越好，而是要和专业、产业、家庭承受力匹配。", {
+      fontSize: 30,
+      maxWidth: 798,
+      maxLines: 2,
+      balanceLines: true
+    });
+
+    expect(lines).toHaveLength(2);
+    expect(lines[1].length).toBeGreaterThan(8);
+    expect(lines.join("")).toBe("城市不是越大越好，而是要和专业、产业、家庭承受力匹配。");
+  });
+
   test("reduces font size until text fits the target width", () => {
     expect(
       getResponsiveFontSize("普通高分文科生最推荐的一线城市", {

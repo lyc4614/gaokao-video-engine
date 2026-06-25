@@ -35,6 +35,33 @@ const video: CityRecommendationVideo = {
   ]
 };
 
+const twoSectionVideo: CityRecommendationVideo = {
+  ...video,
+  sections: [
+    video.sections[0],
+    {
+      id: "new-first-tier",
+      label: "新一线",
+      group: "新一线和其他城市",
+      title: "新一线和其他城市",
+      description: "机会和生活成本更均衡",
+      items: [
+        {
+          id: "hangzhou",
+          name: "杭州",
+          subtitle: "互联网和数字经济岗位集中",
+          score: "★★★★☆",
+          tags: ["互联网", "电商"],
+          bullets: ["数字经济岗位多", "城市成长性强"],
+          risk: "热门行业竞争激烈",
+          fitFor: "适合目标明确、愿意进入互联网和数字经济方向的文科生。",
+          keyPoint: "杭州适合把专业方向和城市产业绑定起来考虑。"
+        }
+      ]
+    }
+  ]
+};
+
 describe("buildTimeline", () => {
   test("calculates total frames from sections, bullets, key points and transitions", () => {
     const timeline = buildTimeline(video, { fps: 30 });
@@ -62,6 +89,16 @@ describe("getActiveTimelineState", () => {
     const state = getActiveTimelineState(timeline, 60);
 
     expect(state.activeSectionIndex).toBe(0);
+    expect(state.activeItemIndex).toBe(0);
+  });
+
+  test("advances to the next section during the transition gap", () => {
+    const timeline = buildTimeline(twoSectionVideo, { fps: 30 });
+    const transitionFrame = timeline.sections[0].endFrame + 1;
+    const state = getActiveTimelineState(timeline, transitionFrame);
+
+    expect(transitionFrame).toBeLessThan(timeline.sections[1].startFrame);
+    expect(state.activeSectionIndex).toBe(1);
     expect(state.activeItemIndex).toBe(0);
   });
 });

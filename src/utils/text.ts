@@ -2,6 +2,7 @@ export interface AutoLineBreakOptions {
   fontSize: number;
   maxWidth: number;
   maxLines: number;
+  balanceLines?: boolean;
 }
 
 export interface ResponsiveFontOptions {
@@ -45,6 +46,15 @@ export const estimateTextWidth = (text: string, fontSize: number): number => {
 
 export const autoLineBreak = (text: string, options: AutoLineBreakOptions): string[] => {
   const tokens = splitChineseText(text);
+
+  if (options.balanceLines && options.maxLines === 2 && tokens.length > 1) {
+    const balancedLines = getBalancedTwoLines(tokens, options.fontSize, options.maxWidth);
+
+    if (balancedLines) {
+      return balancedLines;
+    }
+  }
+
   const lines: string[] = [];
   let current = "";
 
@@ -71,6 +81,35 @@ export const autoLineBreak = (text: string, options: AutoLineBreakOptions): stri
   }
 
   return lines;
+};
+
+const getBalancedTwoLines = (
+  tokens: string[],
+  fontSize: number,
+  maxWidth: number
+): [string, string] | null => {
+  let best: { lines: [string, string]; score: number } | null = null;
+
+  for (let index = 1; index < tokens.length; index += 1) {
+    const firstLine = tokens.slice(0, index).join("");
+    const secondLine = tokens.slice(index).join("");
+    const firstWidth = estimateTextWidth(firstLine, fontSize);
+    const secondWidth = estimateTextWidth(secondLine, fontSize);
+
+    if (firstWidth > maxWidth || secondWidth > maxWidth) {
+      continue;
+    }
+
+    const widthScore = Math.abs(firstWidth - secondWidth);
+    const lengthScore = Math.abs(firstLine.length - secondLine.length) * fontSize * 0.18;
+    const score = widthScore + lengthScore;
+
+    if (!best || score < best.score) {
+      best = { lines: [firstLine, secondLine], score };
+    }
+  }
+
+  return best?.lines ?? null;
 };
 
 export const getResponsiveFontSize = (text: string, options: ResponsiveFontOptions): number => {

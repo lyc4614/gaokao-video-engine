@@ -79,7 +79,7 @@ export const CityRecommendationTemplate = ({
         />
       </div>
       <div style={{ position: "absolute", ...layout.bottom }}>
-        <KeyPointCard text={item.keyPoint} />
+        <KeyPointCard text={item.keyPoint} width={Number(layout.bottom.width)} />
       </div>
       <div style={{ position: "absolute", ...layout.caption }}>
         <CaptionSafeArea />
