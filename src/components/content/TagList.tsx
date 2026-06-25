@@ -5,18 +5,22 @@ interface TagListProps {
 }
 
 export const TagList = ({ tags }: TagListProps) => (
-  <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 24 }}>
-    {tags.map((tag) => (
+  <div style={{ display: "flex", gap: 9, flexWrap: "wrap", marginTop: 18 }}>
+    {tags.map((tag, index) => (
       <span
         key={tag}
         style={{
-          color: theme.colors.textPrimary,
-          fontSize: 22,
-          fontWeight: 800,
-          padding: "8px 12px",
-          borderRadius: 10,
-          border: `1px solid ${theme.colors.border}`,
-          background: "rgba(255,255,255,0.06)"
+          fontSize: 20,
+          fontWeight: 850,
+          padding: "7px 13px",
+          borderRadius: 999,
+          border: "1px solid rgba(255,255,255,0.3)",
+          background:
+            index === 0
+              ? "linear-gradient(180deg, rgba(255,230,92,0.95), rgba(255,204,62,0.82))"
+              : "rgba(255,255,255,0.12)",
+          color: index === 0 ? "#10141c" : theme.colors.textPrimary,
+          boxShadow: index === 0 ? "0 0 16px rgba(255,230,92,0.28)" : "none"
         }}
       >
         {tag}

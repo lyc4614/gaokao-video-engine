@@ -5,6 +5,7 @@ import { RightDirectory } from "../components/layout/RightDirectory";
 import { MainCard } from "../components/cards/MainCard";
 import { KeyPointCard } from "../components/cards/KeyPointCard";
 import { ProgressBar } from "../components/layout/ProgressBar";
+import { CaptionSafeArea } from "../components/layout/CaptionSafeArea";
 import type { CityRecommendationVideo } from "../schema/videoSchema";
 import type { ComputedTimeline } from "../utils/timeline";
 import { getActiveTimelineState } from "../utils/timeline";
@@ -36,13 +37,20 @@ export const CityRecommendationTemplate = ({
           position: "absolute",
           left: canvas.safeArea,
           right: canvas.safeArea,
-          top: canvas.safeArea * 0.52,
+          top: canvas.safeArea * 0.44,
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center"
         }}
       >
-        <div style={{ color: theme.colors.textPrimary, fontSize: 42, fontWeight: 950 }}>
+        <div
+          style={{
+            color: theme.colors.textPrimary,
+            fontSize: 40,
+            fontWeight: 950,
+            textShadow: "0 0 18px rgba(255,255,255,0.16)"
+          }}
+        >
           {video.metadata.title}
         </div>
         <div style={{ color: theme.colors.textMuted, fontSize: 22 }}>
@@ -72,6 +80,9 @@ export const CityRecommendationTemplate = ({
       </div>
       <div style={{ position: "absolute", ...layout.bottom }}>
         <KeyPointCard text={item.keyPoint} />
+      </div>
+      <div style={{ position: "absolute", ...layout.caption }}>
+        <CaptionSafeArea />
       </div>
       <ProgressBar progress={frame / timeline.totalFrames} />
     </AbsoluteFill>

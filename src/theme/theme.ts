@@ -1,11 +1,11 @@
 export const theme = {
   colors: {
-    background: "#07111f",
-    surface: "rgba(12, 23, 39, 0.88)",
-    surfaceElevated: "rgba(20, 35, 57, 0.94)",
-    border: "rgba(191, 204, 224, 0.2)",
-    primary: "#ffd84d",
-    primarySoft: "rgba(255, 216, 77, 0.18)",
+    background: "#07101b",
+    surface: "rgba(8, 15, 26, 0.72)",
+    surfaceElevated: "rgba(9, 17, 30, 0.9)",
+    border: "rgba(207, 221, 244, 0.2)",
+    primary: "#ffe65c",
+    primarySoft: "rgba(255, 230, 92, 0.22)",
     textPrimary: "#f7fbff",
     textSecondary: "#cbd7e6",
     textMuted: "#7f8fa5",
@@ -29,15 +29,15 @@ export const theme = {
     xl: 48
   },
   radius: {
-    sm: 8,
-    md: 12,
-    lg: 16
+    sm: 10,
+    md: 16,
+    lg: 24
   },
   shadow: {
-    card: "0 22px 60px rgba(0, 0, 0, 0.28)"
+    card: "0 28px 72px rgba(0, 0, 0, 0.34)"
   },
   glow: {
-    primary: "0 0 32px rgba(255, 216, 77, 0.35)"
+    primary: "0 0 26px rgba(255, 230, 92, 0.34), inset 0 0 28px rgba(255, 230, 92, 0.055)"
   },
   animationTiming: {
     fast: 10,

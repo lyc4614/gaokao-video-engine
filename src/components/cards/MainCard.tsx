@@ -1,8 +1,8 @@
 import type { CityRecommendationItem } from "../../schema/videoSchema";
 import { theme } from "../../theme/theme";
 import { autoLineBreak, getResponsiveFontSize } from "../../utils/text";
-import { TagList } from "../content/TagList";
 import { BulletList } from "../content/BulletList";
+import { TagList } from "../content/TagList";
 
 interface MainCardProps {
   item: CityRecommendationItem;
@@ -12,36 +12,66 @@ interface MainCardProps {
 export const MainCard = ({ item, frame }: MainCardProps) => {
   const titleSize = getResponsiveFontSize(item.name, {
     maxWidth: 520,
-    maxFontSize: theme.fontSize.mainTitle,
-    minFontSize: 46
+    maxFontSize: 66,
+    minFontSize: 42
   });
-  const subtitleLines = autoLineBreak(item.subtitle, { fontSize: 30, maxWidth: 720, maxLines: 2 });
+  const subtitleLines = autoLineBreak(item.subtitle, { fontSize: 27, maxWidth: 720, maxLines: 2 });
 
   return (
     <div
       style={{
         height: "100%",
-        border: `1px solid ${theme.colors.primarySoft}`,
+        position: "relative",
+        border: "2px solid rgba(255, 230, 92, 0.86)",
         borderRadius: theme.radius.lg,
-        background: theme.colors.surfaceElevated,
+        background:
+          "linear-gradient(160deg, rgba(10,18,31,0.96), rgba(8,13,23,0.91) 58%, rgba(13,20,31,0.84))",
         boxShadow: `${theme.shadow.card}, ${theme.glow.primary}`,
-        padding: 42,
+        padding: "30px 42px 26px",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between"
+        justifyContent: "space-between",
+        overflow: "hidden"
       }}
     >
+      <div
+        style={{
+          position: "absolute",
+          inset: 8,
+          borderRadius: 18,
+          border: "1px solid rgba(255,255,255,0.055)",
+          pointerEvents: "none"
+        }}
+      />
       <div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
           <div>
-            <div style={{ color: theme.colors.primary, fontSize: titleSize, fontWeight: 950 }}>
+            <div
+              style={{
+                color: "#8fd9ff",
+                fontSize: 24,
+                fontWeight: 900,
+                letterSpacing: 4,
+                marginBottom: 5
+              }}
+            >
+              CITY / LEVEL
+            </div>
+            <div
+              style={{
+                color: theme.colors.primary,
+                fontSize: titleSize,
+                fontWeight: 950,
+                textShadow: "0 0 18px rgba(255, 230, 92, 0.35)"
+              }}
+            >
               {item.name}
             </div>
-            <div style={{ marginTop: 10 }}>
+            <div style={{ marginTop: 8 }}>
               {subtitleLines.map((line) => (
                 <div
                   key={line}
-                  style={{ color: theme.colors.textSecondary, fontSize: 30, lineHeight: 1.25 }}
+                  style={{ color: theme.colors.textSecondary, fontSize: 27, lineHeight: 1.22 }}
                 >
                   {line}
                 </div>
@@ -51,12 +81,14 @@ export const MainCard = ({ item, frame }: MainCardProps) => {
           <div
             style={{
               color: theme.colors.primary,
-              fontSize: 34,
+              fontSize: 29,
               fontWeight: 900,
               padding: "12px 18px",
-              borderRadius: theme.radius.md,
-              background: "rgba(255, 216, 77, 0.1)",
-              border: `1px solid ${theme.colors.primarySoft}`
+              borderRadius: 16,
+              background: "rgba(255, 230, 92, 0.09)",
+              border: "1px solid rgba(255, 230, 92, 0.7)",
+              transform: "rotate(-4deg)",
+              boxShadow: "0 0 18px rgba(255, 230, 92, 0.18)"
             }}
           >
             {item.score}
@@ -71,7 +103,8 @@ export const MainCard = ({ item, frame }: MainCardProps) => {
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 1.4fr",
-          gap: 18
+          gap: 14,
+          marginTop: 4
         }}
       >
         <InfoBlock title="风险提醒" tone="warning" text={item.risk} />
@@ -93,22 +126,24 @@ const InfoBlock = ({
   <div
     style={{
       borderRadius: 12,
-      border: `1px solid ${tone === "warning" ? "rgba(255,159,67,0.38)" : theme.colors.border}`,
-      background: tone === "warning" ? "rgba(255,159,67,0.1)" : "rgba(255,255,255,0.05)",
-      padding: 18
+      border: `1px solid ${
+        tone === "warning" ? "rgba(255,159,67,0.42)" : "rgba(255,255,255,0.18)"
+      }`,
+      background: tone === "warning" ? "rgba(255,159,67,0.09)" : "rgba(255,255,255,0.045)",
+      padding: "11px 14px"
     }}
   >
     <div
       style={{
         color: tone === "warning" ? theme.colors.warning : theme.colors.textMuted,
-        fontSize: 20,
+        fontSize: 16,
         fontWeight: 800
       }}
     >
       {title}
     </div>
     <div
-      style={{ color: theme.colors.textSecondary, fontSize: 24, lineHeight: 1.32, marginTop: 8 }}
+      style={{ color: theme.colors.textSecondary, fontSize: 18, lineHeight: 1.24, marginTop: 5 }}
     >
       {text}
     </div>
