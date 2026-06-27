@@ -1,17 +1,29 @@
-import { cityRecommendationSample } from "../src/data";
+import { cityRecommendationSample, scoreBandUniversitySample } from "../src/data";
 import { validateVideoData } from "../src/schema/validation";
 
-const result = validateVideoData(cityRecommendationSample);
+const samples = [cityRecommendationSample, scoreBandUniversitySample];
+const results = samples.map((sample) => ({
+  id: sample.metadata.id,
+  result: validateVideoData(sample)
+}));
 
-if (!result.ok) {
+const failedResults = results.filter(({ result }) => !result.ok);
+
+if (failedResults.length > 0) {
   console.error("Video data validation failed:");
-  result.errors.forEach((error) => console.error(`- ${error}`));
+  failedResults.forEach(({ id, result }) => {
+    result.errors.forEach((error) => console.error(`- [${id}] ${error}`));
+  });
   process.exit(1);
 }
 
-if (result.warnings.length > 0) {
+const warnings = results.flatMap(({ id, result }) =>
+  result.warnings.map((warning) => `[${id}] ${warning}`)
+);
+
+if (warnings.length > 0) {
   console.warn("Video data validation warnings:");
-  result.warnings.forEach((warning) => console.warn(`- ${warning}`));
+  warnings.forEach((warning) => console.warn(`- ${warning}`));
 }
 
 console.log("Video data validation passed.");

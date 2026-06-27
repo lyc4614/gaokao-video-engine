@@ -28,10 +28,12 @@ export const CityRecommendationTemplate = ({
   const canvas = getCanvasConfig(video.canvas.preset, video.canvas);
   const layout = getFrameLayout(canvas);
   const sectionTimeline = timeline.sections[state.activeSectionIndex];
+  const itemTimeline = sectionTimeline.items[state.activeItemIndex];
+  const localFrame = Math.min(Math.max(0, frame - itemTimeline.startFrame), itemTimeline.contentEndFrame - itemTimeline.startFrame);
 
   return (
     <AbsoluteFill style={{ fontFamily: '"Microsoft YaHei", "Noto Sans SC", sans-serif' }}>
-      <Background />
+      <Background motionFrame={localFrame} />
       <div
         style={{
           position: "absolute",
@@ -68,7 +70,7 @@ export const CityRecommendationTemplate = ({
       <div style={{ position: "absolute", ...layout.center }}>
         <MainCard
           item={item}
-          frame={frame - sectionTimeline.items[state.activeItemIndex].startFrame}
+          frame={localFrame}
         />
       </div>
       <div style={{ position: "absolute", ...layout.right }}>

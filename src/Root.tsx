@@ -1,25 +1,24 @@
 import { Composition } from "remotion";
 import { VideoComposition } from "./compositions/VideoComposition";
-import { cityRecommendationSample } from "./data";
-import { getCanvasConfig } from "./utils/canvas";
-import { buildTimeline } from "./utils/timeline";
+import { cityRecommendationSample, scoreBandUniversitySample } from "./data";
+import { getVideoCompositionMetadata } from "./utils/composition";
 
 export const RemotionRoot = () => {
-  const canvas = getCanvasConfig(
-    cityRecommendationSample.canvas.preset,
-    cityRecommendationSample.canvas
-  );
-  const timeline = buildTimeline(cityRecommendationSample);
+  const cityMetadata = getVideoCompositionMetadata(cityRecommendationSample);
+  const universityMetadata = getVideoCompositionMetadata(scoreBandUniversitySample);
 
   return (
-    <Composition
-      id="CityRecommendation"
-      component={VideoComposition}
-      durationInFrames={timeline.totalFrames}
-      fps={timeline.fps}
-      width={canvas.width}
-      height={canvas.height}
-      defaultProps={{ video: cityRecommendationSample }}
-    />
+    <>
+      <Composition
+        {...cityMetadata}
+        component={VideoComposition}
+        defaultProps={{ video: cityRecommendationSample }}
+      />
+      <Composition
+        {...universityMetadata}
+        component={VideoComposition}
+        defaultProps={{ video: scoreBandUniversitySample }}
+      />
+    </>
   );
 };

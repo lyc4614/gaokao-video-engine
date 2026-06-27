@@ -23,6 +23,7 @@ export interface TimelineBeat {
 export interface ComputedTimelineItem {
   itemId: string;
   startFrame: number;
+  contentEndFrame: number;
   endFrame: number;
   beats: {
     tags: TimelineBeat[];
@@ -72,6 +73,20 @@ export const resolveTimelineRules = (
 export const secondsToFrames = (seconds: number, fps: number): number => Math.round(seconds * fps);
 
 export const calculateItemDurationSeconds = (
+  item: Pick<BaseItem, "bullets" | "keyPoint" | "durationSeconds" | "holdSeconds" | "voiceover">,
+  rules: TimelineRules
+): number => {
+  const contentDurationSeconds = item.voiceover?.durationSeconds
+    ? item.voiceover.durationSeconds
+    : item.durationSeconds ??
+      rules.itemBaseDurationSeconds +
+        item.bullets.length * rules.bulletDurationSeconds +
+        (item.keyPoint ? rules.keyPointDurationSeconds : 0);
+
+  return contentDurationSeconds + (item.holdSeconds ?? 0);
+};
+
+const calculateItemContentDurationSeconds = (
   item: Pick<BaseItem, "bullets" | "keyPoint" | "durationSeconds" | "voiceover">,
   rules: TimelineRules
 ): number => {
@@ -83,8 +98,8 @@ export const calculateItemDurationSeconds = (
   }
   return (
     rules.itemBaseDurationSeconds +
-    item.bullets.length * rules.bulletDurationSeconds +
-    (item.keyPoint ? rules.keyPointDurationSeconds : 0)
+      item.bullets.length * rules.bulletDurationSeconds +
+      (item.keyPoint ? rules.keyPointDurationSeconds : 0)
   );
 };
 
@@ -100,35 +115,35 @@ export const buildTimeline = (video: VideoSchema, input?: TimelineRuleInput): Co
 
     section.items.forEach((item) => {
       const itemStart = cursor;
-      const itemDurationFrames = secondsToFrames(
-        calculateItemDurationSeconds(item, rules),
-        rules.fps
-      );
+      const contentDurationFrames = secondsToFrames(calculateItemContentDurationSeconds(item, rules), rules.fps);
+      const itemDurationFrames = secondsToFrames(calculateItemDurationSeconds(item, rules), rules.fps);
+      const contentEnd = itemStart + contentDurationFrames;
       const itemEnd = itemStart + itemDurationFrames;
-      const beatStep = Math.max(6, Math.floor(itemDurationFrames / 7));
+      const beatStep = Math.max(6, Math.floor(contentDurationFrames / 7));
 
       items.push({
         itemId: item.id,
         startFrame: itemStart,
+        contentEndFrame: contentEnd,
         endFrame: itemEnd,
         beats: {
           tags: item.tags.map((tag, index) => ({
             id: tag,
             startFrame: itemStart + 8 + index * 5,
-            endFrame: itemEnd
+            endFrame: contentEnd
           })),
           bullets: item.bullets.map((bullet, index) => ({
             id: bullet,
             startFrame: itemStart + beatStep * (index + 2),
-            endFrame: itemEnd
+            endFrame: contentEnd
           })),
           keyPoint: {
             id: item.keyPoint,
             startFrame: Math.max(
               itemStart,
-              itemEnd - secondsToFrames(rules.keyPointDurationSeconds, rules.fps)
+              contentEnd - secondsToFrames(rules.keyPointDurationSeconds, rules.fps)
             ),
-            endFrame: itemEnd
+            endFrame: contentEnd
           }
         }
       });

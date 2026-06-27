@@ -31,6 +31,7 @@ export const baseItemSchema = z.object({
   bullets: z.array(z.string().min(1).max(36)).max(5).default([]),
   keyPoint: z.string().min(1).max(60),
   durationSeconds: z.number().positive().optional(),
+  holdSeconds: z.number().nonnegative().max(20).optional(),
   voiceover: z
     .object({
       text: z.string().optional(),
@@ -101,11 +102,13 @@ export const universityReviewItemSchema = baseItemSchema.extend({
   fitFor: z.string().min(1).max(60),
   scoreBand: z.string().max(20).optional()
 });
+export type UniversityReviewItem = z.infer<typeof universityReviewItemSchema>;
 
 export const universityReviewSectionSchema = baseSectionSchema.extend({
   region: z.string().min(1).max(16),
   items: z.array(universityReviewItemSchema).min(1)
 });
+export type UniversityReviewSection = z.infer<typeof universityReviewSectionSchema>;
 
 export const admissionKnowledgeItemSchema = baseItemSchema.extend({
   title: z.string().min(1).max(30),

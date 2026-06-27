@@ -1,4 +1,5 @@
 import { theme } from "../../theme/theme";
+import { getResponsiveFontSize } from "../../utils/text";
 
 interface LeftNavigatorProps {
   sections: Array<{ id: string; label: string; title: string }>;
@@ -15,12 +16,20 @@ const levelColors = [
   "linear-gradient(135deg, #f0f4ff, #a7afbf)"
 ];
 
+export const getNavigatorTitleFontSize = (title: string) =>
+  getResponsiveFontSize(title, {
+    maxWidth: 286,
+    maxFontSize: 24,
+    minFontSize: 18
+  });
+
 export const LeftNavigator = ({ sections, activeIndex, completedCount }: LeftNavigatorProps) => {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16, height: "100%" }}>
       {sections.map((section, index) => {
         const active = index === activeIndex;
         const completed = index < completedCount;
+        const titleFontSize = getNavigatorTitleFontSize(section.title);
 
         return (
           <div
@@ -76,11 +85,10 @@ export const LeftNavigator = ({ sections, activeIndex, completedCount }: LeftNav
               <div
                 style={{
                   color: active ? theme.colors.textPrimary : theme.colors.textSecondary,
-                  fontSize: 24,
+                  fontSize: titleFontSize,
                   fontWeight: 900,
                   whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis"
+                  overflow: "visible"
                 }}
               >
                 {section.title}

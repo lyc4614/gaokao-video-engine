@@ -81,6 +81,24 @@ describe("buildTimeline", () => {
     expect(beats.bullets).toHaveLength(2);
     expect(beats.keyPoint.startFrame).toBeGreaterThan(beats.bullets[1].startFrame);
   });
+
+  test("extends an item with hold seconds while keeping its final state active", () => {
+    const holdVideo: CityRecommendationVideo = {
+      ...video,
+      sections: [
+        {
+          ...video.sections[0],
+          items: [{ ...video.sections[0].items[0], holdSeconds: 2 }]
+        }
+      ]
+    };
+    const timeline = buildTimeline(holdVideo, { fps: 30 });
+    const item = timeline.sections[0].items[0];
+
+    expect(item.contentEndFrame).toBe(291);
+    expect(item.endFrame).toBe(351);
+    expect(getActiveTimelineState(timeline, 330).activeItemIndex).toBe(0);
+  });
 });
 
 describe("getActiveTimelineState", () => {

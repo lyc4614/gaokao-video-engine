@@ -7,6 +7,7 @@ import {
   splitChineseText,
   warnIfTextTooLong
 } from "../src/utils/text";
+import { getNavigatorTitleFontSize } from "../src/components/layout/LeftNavigator";
 
 describe("text utilities", () => {
   test("clamps long Chinese text with an ellipsis", () => {
@@ -55,6 +56,10 @@ describe("text utilities", () => {
         minFontSize: 28
       })
     ).toBeLessThan(48);
+  });
+
+  test("shrinks long navigator labels instead of relying on ellipsis", () => {
+    expect(getNavigatorTitleFontSize("这是最容易捡到行业红利的区间")).toBeLessThan(24);
   });
 
   test("warns with field paths when text is too long", () => {

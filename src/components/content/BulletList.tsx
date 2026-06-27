@@ -9,7 +9,7 @@ interface BulletListProps {
 export const BulletList = ({ bullets, frame }: BulletListProps) => (
   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
     {bullets.map((bullet, index) => {
-      const active = frame % 90 > index * 10;
+      const active = Math.min(Math.max(frame, 0), 90) > index * 10;
       const lines = autoLineBreak(bullet, { fontSize: 27, maxWidth: 780, maxLines: 2 });
       return (
         <div
