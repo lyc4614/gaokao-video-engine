@@ -5,16 +5,17 @@ import { buildTimeline } from "./timeline";
 const compositionIds: Record<VideoSchema["templateType"], string> = {
   "city-recommendation": "CityRecommendation",
   "university-review": "UniversityReview",
+  "school-spotlight": "SchoolSpotlight",
   "professional-ranking": "ProfessionalRanking",
   "admission-knowledge": "AdmissionKnowledge"
 };
 
-export const getVideoCompositionMetadata = (video: VideoSchema) => {
+export const getVideoCompositionMetadata = (video: VideoSchema, idOverride?: string) => {
   const canvas = getCanvasConfig(video.canvas.preset, video.canvas);
   const timeline = buildTimeline(video);
 
   return {
-    id: compositionIds[video.templateType],
+    id: idOverride ?? compositionIds[video.templateType],
     width: canvas.width,
     height: canvas.height,
     fps: timeline.fps,

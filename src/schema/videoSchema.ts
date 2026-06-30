@@ -149,6 +149,12 @@ export const universityReviewVideoSchema = baseVideoSchema.extend({
 });
 export type UniversityReviewVideo = z.infer<typeof universityReviewVideoSchema>;
 
+export const schoolSpotlightVideoSchema = baseVideoSchema.extend({
+  templateType: z.literal("school-spotlight"),
+  sections: z.array(universityReviewSectionSchema).min(1)
+});
+export type SchoolSpotlightVideo = z.infer<typeof schoolSpotlightVideoSchema>;
+
 export const admissionKnowledgeVideoSchema = baseVideoSchema.extend({
   templateType: z.literal("admission-knowledge"),
   sections: z.array(admissionKnowledgeSectionSchema).min(1)
@@ -159,6 +165,7 @@ export const videoSchema = z.discriminatedUnion("templateType", [
   professionalRankingVideoSchema,
   cityRecommendationVideoSchema,
   universityReviewVideoSchema,
+  schoolSpotlightVideoSchema,
   admissionKnowledgeVideoSchema
 ]);
 export type VideoSchema = z.infer<typeof videoSchema>;

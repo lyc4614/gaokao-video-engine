@@ -1,11 +1,12 @@
 import { Composition } from "remotion";
 import { VideoComposition } from "./compositions/VideoComposition";
-import { cityRecommendationSample, scoreBandUniversitySample } from "./data";
+import { cityRecommendationSample, scoreBandUniversitySample, stateGridUniversitySample } from "./data";
 import { getVideoCompositionMetadata } from "./utils/composition";
 
 export const RemotionRoot = () => {
   const cityMetadata = getVideoCompositionMetadata(cityRecommendationSample);
   const universityMetadata = getVideoCompositionMetadata(scoreBandUniversitySample);
+  const stateGridMetadata = getVideoCompositionMetadata(stateGridUniversitySample);
 
   return (
     <>
@@ -18,6 +19,11 @@ export const RemotionRoot = () => {
         {...universityMetadata}
         component={VideoComposition}
         defaultProps={{ video: scoreBandUniversitySample }}
+      />
+      <Composition
+        {...stateGridMetadata}
+        component={VideoComposition}
+        defaultProps={{ video: stateGridUniversitySample }}
       />
     </>
   );
