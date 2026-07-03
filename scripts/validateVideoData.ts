@@ -1,8 +1,7 @@
-import { cityRecommendationSample, scoreBandUniversitySample, stateGridUniversitySample } from "../src/data";
+import { allVideoSamples } from "../src/data";
 import { validateVideoData } from "../src/schema/validation";
 
-const samples = [cityRecommendationSample, scoreBandUniversitySample, stateGridUniversitySample];
-const results = samples.map((sample) => ({
+const results = allVideoSamples.map((sample) => ({
   id: sample.metadata.id,
   result: validateVideoData(sample)
 }));

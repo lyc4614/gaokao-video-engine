@@ -1,4 +1,5 @@
 import type { BaseItem, VideoSchema } from "../schema/videoSchema";
+import { normalizeVideoData } from "../schema/validation";
 
 export interface TimelineRules {
   fps: number;
@@ -70,7 +71,13 @@ export const resolveTimelineRules = (
   ...input
 });
 
-export const secondsToFrames = (seconds: number, fps: number): number => Math.round(seconds * fps);
+export const secondsToFrames = (seconds: number, fps: number): number => {
+  if (seconds <= 0) {
+    return 0;
+  }
+
+  return Math.max(1, Math.ceil(seconds * fps));
+};
 
 export const calculateItemDurationSeconds = (
   item: Pick<BaseItem, "bullets" | "keyPoint" | "durationSeconds" | "holdSeconds" | "voiceover">,
@@ -103,7 +110,8 @@ const calculateItemContentDurationSeconds = (
   );
 };
 
-export const buildTimeline = (video: VideoSchema, input?: TimelineRuleInput): ComputedTimeline => {
+export const buildTimeline = (rawVideo: unknown, input?: TimelineRuleInput): ComputedTimeline => {
+  const video = normalizeVideoData(rawVideo);
   const rules = resolveTimelineRules(input, video);
   let cursor = secondsToFrames(rules.introDurationSeconds, rules.fps);
   const transitionFrames = secondsToFrames(rules.sectionTransitionSeconds, rules.fps);

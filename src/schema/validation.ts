@@ -8,6 +8,8 @@ export interface ValidationResult {
   warnings: string[];
 }
 
+export const normalizeVideoData = (input: unknown): VideoSchema => videoSchema.parse(input);
+
 export const validateVideoData = (input: unknown): ValidationResult => {
   const parsed = videoSchema.safeParse(input);
   if (!parsed.success) {
@@ -40,6 +42,18 @@ const collectTextWarnings = (video: VideoSchema): string[] => {
 
     section.items.forEach((item, itemIndex) => {
       const itemPath = `sections[${sectionIndex}].items[${itemIndex}]`;
+      if ("narration" in item && item.narration) {
+        checks.push({ path: `${itemPath}.narration`, value: item.narration, maxLength: 48 });
+      }
+      if ("keywords" in item && item.keywords) {
+        item.keywords.forEach((keyword, keywordIndex) => {
+          checks.push({
+            path: `${itemPath}.keywords[${keywordIndex}]`,
+            value: keyword,
+            maxLength: 8
+          });
+        });
+      }
       if ("name" in item && item.name) {
         checks.push({ path: `${itemPath}.name`, value: item.name, maxLength: 12 });
       }

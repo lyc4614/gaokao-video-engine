@@ -1,14 +1,18 @@
 import type { VideoSchema } from "../schema/videoSchema";
+import { normalizeVideoData } from "../schema/validation";
 import { TemplateRenderer } from "../templates/TemplateRenderer";
 import { buildTimeline } from "../utils/timeline";
-import { cityRecommendationSample } from "../data";
 
 interface VideoCompositionProps {
-  video?: VideoSchema;
+  video?: unknown;
 }
 
 export const VideoComposition = ({ video }: VideoCompositionProps) => {
-  const resolvedVideo = video ?? cityRecommendationSample;
+  if (!video) {
+    throw new Error("VideoComposition requires a video prop.");
+  }
+
+  const resolvedVideo: VideoSchema = normalizeVideoData(video);
   const timeline = buildTimeline(resolvedVideo);
   return <TemplateRenderer video={resolvedVideo} timeline={timeline} />;
 };

@@ -14,24 +14,24 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@remotion/cli": "latest",
-    "@remotion/renderer": "latest",
-    "remotion": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "zod": "latest"
+    "@remotion/cli": "4.0.482",
+    "@remotion/renderer": "4.0.482",
+    "remotion": "4.0.482",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "zod": "4.3.6"
   },
   "devDependencies": {
-    "@eslint/js": "latest",
-    "@types/node": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "eslint": "latest",
-    "eslint-config-prettier": "latest",
-    "prettier": "latest",
-    "tsx": "latest",
-    "typescript": "latest",
-    "typescript-eslint": "latest",
-    "vitest": "latest"
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.0.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "eslint": "10.5.0",
+    "eslint-config-prettier": "10.1.8",
+    "prettier": "3.8.4",
+    "tsx": "4.22.4",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.62.0",
+    "vitest": "4.1.9"
   }
 }

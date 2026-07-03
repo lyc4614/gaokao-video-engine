@@ -22,6 +22,15 @@ export const metadataSchema = z.object({
 });
 export type VideoMetadata = z.infer<typeof metadataSchema>;
 
+export const conversionSchema = z.object({
+  keyword: z.string().min(1).max(16),
+  privateAction: z.string().min(1).max(48),
+  softwareEntry: z.string().min(1).max(48),
+  replyText: z.string().max(180).optional(),
+  sourceNeeded: z.boolean().default(false)
+});
+export type VideoConversion = z.infer<typeof conversionSchema>;
+
 export const baseItemSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1).max(24).optional(),
@@ -122,10 +131,38 @@ export const admissionKnowledgeSectionSchema = baseSectionSchema.extend({
   items: z.array(admissionKnowledgeItemSchema).min(1)
 });
 
+export const narrationVisualTypeSchema = z.enum([
+  "dot",
+  "bar-chart",
+  "pill",
+  "keyword",
+  "comparison"
+]);
+
+export const narrationVisualItemSchema = baseItemSchema.extend({
+  title: z.string().min(1).max(24).optional(),
+  narration: z.string().min(1).max(72),
+  keywords: z.array(z.string().min(1).max(12)).max(4).default([]),
+  visualType: narrationVisualTypeSchema.default("keyword"),
+  emphasis: z.enum(["neutral", "warning", "positive", "critical"]).default("neutral")
+});
+export type NarrationVisualItem = z.infer<typeof narrationVisualItemSchema>;
+
+export const narrationVisualSectionSchema = baseSectionSchema.extend({
+  sceneGroup: z.string().min(1).max(12).optional(),
+  items: z.array(narrationVisualItemSchema).min(1)
+});
+export type NarrationVisualSection = z.infer<typeof narrationVisualSectionSchema>;
+
 const baseVideoSchema = z.object({
   metadata: metadataSchema,
-  canvas: canvasSchema.default({ preset: "horizontal" }),
+  canvas: canvasSchema
+    .default({ preset: "horizontal" })
+    .refine((canvas) => canvas.preset === "horizontal", {
+      message: "Current templates support only horizontal canvas preset."
+    }),
   theme: z.string().optional(),
+  conversion: conversionSchema.optional(),
   timelineConfig: timelineConfigSchema
 });
 export type BaseVideoSchema = z.infer<typeof baseVideoSchema>;
@@ -161,11 +198,19 @@ export const admissionKnowledgeVideoSchema = baseVideoSchema.extend({
 });
 export type AdmissionKnowledgeVideo = z.infer<typeof admissionKnowledgeVideoSchema>;
 
+export const narrationVisualVideoSchema = baseVideoSchema.extend({
+  templateType: z.literal("narration-visual"),
+  visualStyle: z.enum(["minimal-dark", "chalkboard"]).default("minimal-dark"),
+  sections: z.array(narrationVisualSectionSchema).min(1)
+});
+export type NarrationVisualVideo = z.infer<typeof narrationVisualVideoSchema>;
+
 export const videoSchema = z.discriminatedUnion("templateType", [
   professionalRankingVideoSchema,
   cityRecommendationVideoSchema,
   universityReviewVideoSchema,
   schoolSpotlightVideoSchema,
-  admissionKnowledgeVideoSchema
+  admissionKnowledgeVideoSchema,
+  narrationVisualVideoSchema
 ]);
 export type VideoSchema = z.infer<typeof videoSchema>;
