@@ -411,7 +411,8 @@ const HighlightedLine = ({
     return <>{line}</>;
   }
 
-  const [before, after] = line.split(keyword);
+  const [before, ...afterParts] = line.split(keyword);
+  const after = afterParts.join(keyword);
   return (
     <>
       {before}
