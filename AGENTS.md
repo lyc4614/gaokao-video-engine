@@ -33,6 +33,10 @@ npm.cmd run build
 npm.cmd run validate:data
 ```
 
+## GitHub Push Note
+
+This local checkout uses repository-level `credential.https://github.com.helper=manager` because the global GitHub CLI credential helper can surface stale `gh` tokens in Codex sessions.
+
 Manual render examples:
 
 ```powershell
