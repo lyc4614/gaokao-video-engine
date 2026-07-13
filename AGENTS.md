@@ -4,6 +4,7 @@ This project is a maintainable Remotion video engine for Gaokao admission-planni
 
 ## Project Rules
 
+- New conversations should read `docs/HANDOFF.md` after this file for current template status, commands, and recent history.
 - Keep content data out of React components.
 - Put reusable content in `src/data/samples/` during development.
 - Add or update Zod schemas in `src/schema/videoSchema.ts` before implementing a new template.
